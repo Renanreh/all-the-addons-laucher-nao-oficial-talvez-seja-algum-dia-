@@ -36,7 +36,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory dist | Out-Null
-          Copy-Item bin/AllTheAddonsLauncher.exe, COPYING, THIRD_PARTY_NOTICES, MODIFICATIONS.md dist
+          Copy-Item (Get-ChildItem bin/*.exe | Select-Object -First 1) dist/AllTheAddonsLauncher.exe; Copy-Item COPYING, THIRD_PARTY_NOTICES, MODIFICATIONS.md dist
           Copy-Item native/levilauncher/LICENSES dist/native-loader-licenses -Recurse
           git archive --format=zip -o dist/source.zip HEAD
 
