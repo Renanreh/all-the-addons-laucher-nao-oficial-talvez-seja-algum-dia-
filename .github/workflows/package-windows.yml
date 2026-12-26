@@ -1,0 +1,48 @@
+name: Package All the Addons Launcher
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "3.0.9"
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install build tools
+        shell: bash
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.0.0
+
+      - name: Build the executable
+        shell: bash
+        run: wails3 task windows:build PRODUCTION=true
+
+      - name: Collect the package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item bin/AllTheAddonsLauncher.exe, COPYING, THIRD_PARTY_NOTICES, MODIFICATIONS.md dist
+          Copy-Item native/levilauncher/LICENSES dist/native-loader-licenses -Recurse
+          git archive --format=zip -o dist/source.zip HEAD
+
+      # GitHub delivers the artifact as a single .zip download.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AllTheAddonsLauncher-windows-x64
+          path: dist
+          if-no-files-found: error
