@@ -1,7 +1,7 @@
 All the Addons (Android test build)
 
 Based on LeviLaunchroid / LeviLauncher for Android by LiteLDev, Apache License 2.0.
-https://github.com/LiteLDev/LeviLaunchroid  (commit b2be0e4bf9c44631a24d595f4c900ffed12e637c)
+https://github.com/LiteLDev/LeviLaunchroid  (release v1.7.8, commit 50d3eb447d63e9665eb04de89e894fd39049664f)
 
 Modified in 2026: name and logo changed; Discord integration, Firebase data collection and
 the self-updater disabled. The Google Play ownership check is unchanged.
@@ -9,3 +9,4 @@ Not affiliated with Mojang, Microsoft or LiteLDev.
 
 Also: cloud wallpaper and amber accent by default, and a "Modo FPS" preset in the game
 options editor.
+The creator notice is always shown and the update button is hidden.

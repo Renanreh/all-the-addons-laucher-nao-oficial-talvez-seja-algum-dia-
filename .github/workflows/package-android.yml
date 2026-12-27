@@ -17,7 +17,7 @@ jobs:
           git init upstream
           cd upstream
           git remote add origin https://github.com/LiteLDev/LeviLaunchroid
-          git fetch --depth 1 origin b2be0e4bf9c44631a24d595f4c900ffed12e637c
+          git fetch --depth 1 origin 50d3eb447d63e9665eb04de89e894fd39049664f
           git checkout FETCH_HEAD
           git submodule update --init --recursive --depth 1
 
