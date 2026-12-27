@@ -258,6 +258,21 @@ export const LauncherPage = (args: any) => {
         className={cn("relative home-row:!overflow-y-hidden", isAnimating ? "overflow-hidden" : "")}
         animate={false}
       >
+        <section className="atd-home-banner" aria-label="All the Addons">
+          <div className="atd-game-panel">
+            <div className="atd-brand">ALL THE<br />ADDONS</div>
+            <div className="atd-game-title">Minecraft</div>
+            <div className="atd-subtitle">Edição Bedrock</div>
+            <div className="atd-current">Modpack atual<br /><strong>{displayName || currentVersionName || "Nenhuma instância selecionada"}</strong></div>
+          </div>
+          <nav className="atd-menu" aria-label="Conteúdo">
+            <button type="button" onClick={() => navigate(ROUTES.instances)}>Modpacks / instâncias</button>
+            <button type="button" onClick={() => navigate(ROUTES.contentPackages)}>Conteúdo instalado</button>
+            <button type="button" onClick={() => navigate(ROUTES.contentResourcePacks)}>Addons e recursos</button>
+            <button type="button" onClick={() => navigate(ROUTES.mods)}>Mods</button>
+            <button type="button" onClick={() => navigate(ROUTES.ataMc)}>ATA MC (mods C++)</button>
+          </nav>
+        </section>
         {/* Hero Launch Card */}
         <motion.div
           data-material-motion

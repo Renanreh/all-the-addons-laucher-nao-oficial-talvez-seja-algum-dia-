@@ -56,6 +56,8 @@ export const getFitStyles = (mode: string) => {
 
 const pickNextImage = async (folderPath: string) => {
   if (!folderPath) return "";
+  // A single chosen image file is used as is; a folder rotates its images.
+  if (/\.(png|jpe?g|webp|gif|bmp)$/i.test(folderPath)) return folderPath;
   try {
     const entries = await (minecraft as any).ListDir(folderPath);
     if (!entries || entries.length === 0) return "";
@@ -92,6 +94,12 @@ const pickNextImage = async (folderPath: string) => {
 };
 
 export const useBackgroundImage = () => {
+  const [atdTheme, setAtdThemeState] = useState(() => localStorage.getItem("app.atdTheme") !== "false");
+  const setAtdTheme = (enabled: boolean) => {
+    localStorage.setItem("app.atdTheme", String(enabled));
+    setAtdThemeState(enabled);
+    window.dispatchEvent(new Event("atd-theme-changed"));
+  };
   const startupInteractive = useStartupInteractive();
   const [backgroundImagePath, setBackgroundImagePath] = useState<string>("");
   const [backgroundRevision, setBackgroundRevision] = useState(0);
@@ -309,6 +317,8 @@ export const useBackgroundImage = () => {
   }, [backgroundImagePath, backgroundRevision, startupInteractive]);
 
   return {
+    atdTheme,
+    setAtdTheme,
     bgData,
     backgroundReady,
     backgroundFitMode,

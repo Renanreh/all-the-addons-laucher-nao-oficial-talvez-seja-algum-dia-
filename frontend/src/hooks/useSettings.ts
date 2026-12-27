@@ -1,3 +1,4 @@
+import { readNavLayout } from "@/constants/navLayouts";
 import { useOverlayState } from "@heroui/react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -105,16 +106,7 @@ export const useSettings = (i18n: { language: string }) => {
   }, [selectedTab]);
 
   // Layout mode
-  const [layoutMode, setLayoutMode] = useState<"navbar" | "sidebar">(() => {
-    try {
-      return (
-        (localStorage.getItem("app.layoutMode") as "navbar" | "sidebar") ||
-        "sidebar"
-      );
-    } catch {
-      return "sidebar";
-    }
-  });
+  const [layoutMode, setLayoutMode] = useState(readNavLayout);
 
   // Animations
   const [disableAnimations, setDisableAnimations] = useState<boolean>(() => {

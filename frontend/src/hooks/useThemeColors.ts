@@ -9,6 +9,12 @@ import {
 } from "@/constants/themes";
 
 export const useThemeColors = (resolvedTheme: string | undefined) => {
+  const [atdTheme, setAtdTheme] = useState(() => localStorage.getItem("app.atdTheme") !== "false");
+  useEffect(() => {
+    const update = () => setAtdTheme(localStorage.getItem("app.atdTheme") !== "false");
+    window.addEventListener("atd-theme-changed", update);
+    return () => window.removeEventListener("atd-theme-changed", update);
+  }, []);
   const [themeColorsReady, setThemeColorsReady] = useState<boolean>(false);
   const [lightThemeColor, setLightThemeColor] = useState<string>(() => {
     try {
@@ -103,6 +109,7 @@ export const useThemeColors = (resolvedTheme: string | undefined) => {
     if (currentColor === "custom") {
       theme = generateTheme(currentCustomColor);
     }
+    if (atdTheme) theme = generateTheme("#168bd2");
     if (!theme) theme = THEMES.emerald;
 
     const root = document.documentElement;
@@ -121,6 +128,7 @@ export const useThemeColors = (resolvedTheme: string | undefined) => {
     setThemeColorsReady(true);
   }, [
     resolvedTheme,
+    atdTheme,
     lightThemeColor,
     lightCustomThemeColor,
     darkThemeColor,

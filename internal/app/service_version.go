@@ -124,6 +124,7 @@ func (s *VersionService) LaunchVersionByName(name string) string {
 	if errCode := versionlaunch.ValidateLaunchName(name); errCode != "" {
 		return errCode
 	}
+	atdBeforeLaunch(name)
 	return s.launcher.Launch(s.launchContext(), name, true)
 }
 
@@ -134,6 +135,7 @@ func (s *VersionService) LaunchVersionByNameForce(name string) string {
 	if errCode := versionlaunch.ValidateLaunchName(name); errCode != "" {
 		return errCode
 	}
+	atdBeforeLaunch(name)
 	return s.launcher.Launch(s.launchContext(), name, false)
 }
 

@@ -11,6 +11,7 @@ import {
   FaInfoCircle,
 } from "react-icons/fa";
 import { motion } from "framer-motion";
+import ataIcon from "@/assets/images/appicon.png";
 import { useTranslation } from "react-i18next";
 import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { ROUTES, isRouteActive } from "@/constants/routes";
@@ -47,6 +48,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: t("nav.versions"),
       path: ROUTES.instances,
       icon: <FaList size={20} />,
+    },
+    {
+      key: "atamc",
+      label: "ATA MC",
+      path: ROUTES.ataMc,
+      icon: <img src={ataIcon} alt="" className="w-6 h-6 rounded" />,
     },
     {
       key: "about",

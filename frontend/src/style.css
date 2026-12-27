@@ -471,3 +471,13 @@ body::-webkit-scrollbar,
 .indeterminate-bar2 {
   animation-delay: 0.7s;
 }
+
+/* ATD home: keep the original launcher controls below the navigation. */
+.atd-home-banner { display:flex; align-items:stretch; gap:clamp(12px,3vw,40px); flex-wrap:wrap; padding: 8px 4px; color:#fff; }
+.atd-game-panel,.atd-menu { border: 2px solid #203d59; background:rgba(15,40,65,.88); box-shadow: 0 4px 0 rgba(12,30,48,.45); border-radius:12px; }
+.atd-game-panel { padding:20px; flex: 1 1 220px; max-width:360px; }
+.atd-brand { font-size:clamp(28px,4vw,52px); line-height:.91; font-weight:1000; letter-spacing:-.045em; color:#ffe22e; text-shadow: 2px 3px #b75c19, 4px 5px #783c14; margin-bottom:18px; }
+.atd-game-title { font-size:24px; font-weight:800; } .atd-subtitle { color:#d6ecff; } .atd-current { margin-top:18px; font-size:14px; color:#d6ecff; } .atd-current strong { color:white; }
+.atd-menu { display:flex; flex-direction:column; justify-content:center; gap:8px; padding:12px; flex:0 1 230px; }
+.atd-menu button { text-align:left; padding:10px 14px; border-radius:7px; background:#224d70; color:white; font-weight:700; cursor:pointer; }
+.atd-menu button:hover,.atd-menu button:focus-visible { background:#31698f; outline:2px solid #ffe22e; }

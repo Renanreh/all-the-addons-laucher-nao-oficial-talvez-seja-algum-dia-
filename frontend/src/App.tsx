@@ -9,6 +9,7 @@ import { GlobalNavbar } from "@/components/GlobalNavbar";
 import { GameSignInNotice } from "@/components/GameSignInNotice";
 import { Sidebar } from "@/components/Sidebar";
 import { TopBar } from "@/components/TopBar";
+import { AltNav } from "@/components/AltNav";
 import { NavigationFrame } from "@/components/NavigationFrame";
 import { TermsModal } from "@/components/TermsModal";
 import { AnalyticsConsentModal } from "@/components/AnalyticsConsentModal";
@@ -64,6 +65,7 @@ const InstanceSelectPage = lazy(() =>
   })),
 );
 const InstanceSettingsPage = lazy(() => import("@/pages/InstanceSettingsPage"));
+const AtaMcPage = lazy(() => import("@/pages/AtaMcPage"));
 const ModsPage = lazy(() => import("@/pages/ModsPage"));
 const UpdatingPage = lazy(() => import("@/pages/UpdatingPage"));
 const ContentPage = lazy(() => import("@/pages/ContentPage"));
@@ -302,11 +304,11 @@ function App() {
                         data-readability={appearance.readability ? "true" : undefined}
                         style={
                           {
-                             "--content-pt": "4.5rem",
+                             "--content-pt": layoutMode === "topLeft" || layoutMode === "center" ? "8rem" : "4.5rem",
                           } as React.CSSProperties
                         }
                         className={`app-backdrop relative isolate w-full h-dvh flex ${
-                          layoutMode === "sidebar" ? "flex-row" : "flex-col"
+                          layoutMode === "navbar" ? "flex-col" : "flex-row"
                         } overflow-x-hidden bg-background text-foreground ${updateOpen ? "overflow-y-hidden" : ""}`}
                       >
                         <BackgroundLayers background={background} mode={appearanceMode} />
@@ -318,7 +320,7 @@ function App() {
                             isOnboardingMode={isOnboardingMode}
                             tryNavigate={tryNavigate}
                           />
-                        ) : (
+                        ) : layoutMode === "sidebar" ? (
                           <>
                             <NavigationFrame />
                             <Sidebar
@@ -332,6 +334,21 @@ function App() {
                               tryNavigate={tryNavigate}
                             />
                           </>
+                        ) : (
+                          <>
+                            <div aria-hidden="true" className="launcher-chrome fixed inset-x-0 top-0 h-14 z-[55] bg-surface/85 backdrop-blur-sm" />
+                            <TopBar
+                              navLocked={effectiveNavLocked}
+                              isOnboardingMode={isOnboardingMode}
+                              tryNavigate={tryNavigate}
+                            />
+                            <AltNav
+                              layout={layoutMode}
+                              navLocked={effectiveNavLocked}
+                              themeMode={themeMode}
+                              tryNavigate={tryNavigate}
+                            />
+                          </>
                         )}
                         <OverlayBoundary />
                         <CreditsFooter />
@@ -340,7 +357,7 @@ function App() {
                           id="main-content"
                           tabIndex={-1}
                           className={`w-full flex-1 min-h-0 overflow-hidden pb-5 ${
-                            layoutMode === "sidebar" ? "pl-14" : ""
+                            layoutMode === "sidebar" ? "pl-14" : layoutMode === "right" ? "pr-14" : layoutMode === "bottom" || layoutMode === "bottomRight" ? "!pb-24" : ""
                           }`}
                         >
                           <Suspense
@@ -372,6 +389,7 @@ function App() {
                                 path={ROUTES.install}
                                 element={<InstallPage />}
                               />
+                              <Route path={ROUTES.ataMc} element={<AtaMcPage />} />
                               <Route
                                 path={ROUTES.settings}
                                 element={<SettingsPage />}

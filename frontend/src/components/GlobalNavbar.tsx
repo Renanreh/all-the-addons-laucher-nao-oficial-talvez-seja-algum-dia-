@@ -18,6 +18,7 @@ import {
   FaInfoCircle,
 } from "react-icons/fa";
 import { IoArrowBack } from "react-icons/io5";
+import ataIcon from "@/assets/images/appicon.png";
 import { useTranslation } from "react-i18next";
 import { LAYOUT } from "@/constants/layout";
 import { COMPONENT_STYLES } from "@/constants/componentStyles";
@@ -67,6 +68,13 @@ export const GlobalNavbar: React.FC<GlobalNavbarProps> = ({
       navbarClass: "hidden lg:flex",
       menuClass: "flex lg:hidden",
       breakpoint: "lg",
+    },
+    {
+      key: "atamc",
+      label: "ATA MC",
+      path: ROUTES.ataMc,
+      icon: <img src={ataIcon} alt="" className="w-[18px] h-[18px] rounded" />,
+      navbarClass: "flex",
     },
     {
       key: "about",

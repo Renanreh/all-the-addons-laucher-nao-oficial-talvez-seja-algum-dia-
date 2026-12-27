@@ -75,6 +75,9 @@ import { LAYOUT } from "@/constants/layout";
 import { THEMES, THEME_GROUPS } from "@/constants/themes";
 import { COMPONENT_STYLES } from "@/constants/componentStyles";
 import { CustomColorPicker } from "@/components/CustomColorPicker";
+import { useCurrentBackground } from "@/utils/BackgroundContext";
+import { AtdMenuToggle } from "@/components/AtdMenuToggle";
+import { NAV_LAYOUTS } from "@/constants/navLayouts";
 import { BackgroundAppearanceSettings } from "@/components/BackgroundAppearanceSettings";
 import { useSettings, ThemeMode } from "@/hooks/useSettings";
 import { PackageTaskProgress } from "@/utils/PackageTaskConsoleContext";
@@ -126,6 +129,7 @@ type AppearanceSection = typeof APPEARANCE_SECTIONS[number];
 
 export const SettingsPage: React.FC = () => {
   const { t, i18n } = useTranslation();
+  const atdBackground = useCurrentBackground();
   const hasWineSettings = System.IsMac();
   const settings = useSettings(i18n);
   const { openDiagnostics } = useDiagnostics();
@@ -1056,7 +1060,12 @@ export const SettingsPage: React.FC = () => {
                     ))}
                   </nav>
                   <section aria-label={t(`audit.usability.appearance_${appearanceSection}`)} className="min-w-0 space-y-6">
-                    {appearanceSection === "theme" && <><div className="py-4 flex flex-col gap-4 border-b border-border/50">
+                    {appearanceSection === "theme" && <><AtdMenuToggle />{atdBackground && (
+                      <div className="flex items-center justify-between gap-4 rounded-xl border border-border p-4">
+                        <div><p className="font-medium">ATD Theme</p><p className="text-xs text-muted">Cloud wallpaper and blue accents</p></div>
+                        <Switch isSelected={atdBackground.atdTheme} onChange={atdBackground.setAtdTheme} aria-label="ATD Theme"><Switch.Content><Switch.Control><Switch.Thumb /></Switch.Control></Switch.Content></Switch>
+                      </div>
+                    )}<div className="py-4 flex flex-col gap-4 border-b border-border/50">
                       <div className="flex flex-col gap-4">
                         <div className="flex flex-col gap-1">
                           <p className="font-medium text-foreground dark:text-zinc-200">
@@ -1933,38 +1942,25 @@ export const SettingsPage: React.FC = () => {
                           </Card.Content>
                         </Card>
                       </div></>}
-                    {appearanceSection === "layout" && <><div className="py-4 flex items-center justify-between border-b border-border/50">
-                      <div className="flex flex-col gap-1">
-                        <p className="font-medium text-foreground dark:text-zinc-200">
-                          {t("settings.layout.title_navbar")}
-                        </p>
-                        <p className="text-xs text-muted dark:text-zinc-400">
-                          {t("settings.layout.desc_navbar")}
-                        </p>
-                      </div>
-                      <Switch
-                        aria-label={t("settings.layout.title_navbar")}
-                        size="sm"
-                        isSelected={layoutMode === "navbar"}
-                        onChange={(isSelected: boolean) => {
-                          const mode = isSelected ? "navbar" : "sidebar";
-                          setLayoutMode(mode);
-                          localStorage.setItem("app.layoutMode", mode);
-                          window.dispatchEvent(
-                            new CustomEvent("app-layout-changed"),
-                          );
-                        }}
-                        className={"group"}
-                      >
-                        <Switch.Content>
-                          <Switch.Control
-                            className={"group-data-[selected]:bg-brand-500"}
+                    {appearanceSection === "layout" && <><div className="py-4 flex flex-col gap-3 border-b border-border/50">
+                      <p className="font-medium text-foreground dark:text-zinc-200">Posição dos botões principais</p>
+                      <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
+                        {NAV_LAYOUTS.map((layout) => (
+                          <Button
+                            key={layout.id}
+                            size="sm"
+                            aria-pressed={layoutMode === layout.id}
+                            variant={layoutMode === layout.id ? "primary" : "secondary"}
+                            onPress={() => {
+                              setLayoutMode(layout.id);
+                              localStorage.setItem("app.layoutMode", layout.id);
+                              window.dispatchEvent(new CustomEvent("app-layout-changed"));
+                            }}
                           >
-                            <Switch.Thumb></Switch.Thumb>
-                          </Switch.Control>
-                          <span></span>
-                        </Switch.Content>
-                      </Switch>
+                            {layout.label}
+                          </Button>
+                        ))}
+                      </div>
                     </div><div className="py-4 border-b border-border/50 flex items-center justify-between">
                         <div className="flex flex-col gap-1">
                           <p className="font-medium text-foreground dark:text-zinc-200">
@@ -2081,6 +2077,10 @@ export const SettingsPage: React.FC = () => {
                                   size="sm"
                                   onPress={() => {
                                     setBackgroundImage("");
+                                    setBackgroundFitMode("smart");
+                                    localStorage.setItem("app.backgroundFitMode", "smart");
+                                    window.dispatchEvent(new CustomEvent("app-background-settings-changed"));
+                                    atdBackground?.setAtdTheme(true);
                                     localStorage.setItem(
                                       "app.backgroundImage",
                                       "",
@@ -2098,6 +2098,29 @@ export const SettingsPage: React.FC = () => {
                                 </Button>
                               </>
                             )}
+                            <Button
+                              size="sm"
+                              variant="primary"
+                              className="h-8"
+                              onPress={async () => {
+                                try {
+                                  const result: unknown = await Dialogs.OpenFile({
+                                    Title: "Escolher imagem de fundo",
+                                    CanChooseFiles: true,
+                                    CanChooseDirectories: false,
+                                    Filters: [{ DisplayName: "Imagens (PNG, JPG, WebP)", Pattern: "*.png;*.jpg;*.jpeg;*.webp" }],
+                                  });
+                                  const path = String((Array.isArray(result) ? result[0] : result) || "");
+                                  if (!path) return;
+                                  atdBackground?.setAtdTheme(false);
+                                  setBackgroundImage(path);
+                                  localStorage.setItem("app.backgroundImage", path);
+                                  window.dispatchEvent(new CustomEvent("app-background-changed"));
+                                } catch {}
+                              }}
+                            >
+                              Escolher arquivo de imagem
+                            </Button>
                             <Button
                               size="sm"
                               onPress={async () => {
@@ -2122,6 +2145,7 @@ export const SettingsPage: React.FC = () => {
                                     path = result;
 
                                   if (path) {
+                                    atdBackground?.setAtdTheme(false);
                                     setBackgroundImage(path);
                                     localStorage.setItem(
                                       "app.backgroundImage",

@@ -22,6 +22,7 @@ export const ROUTES = {
   contentItem: "/content/item",
   settings: "/settings",
   about: "/about",
+  ataMc: "/ata-mc",
   updating: "/updating",
   onboarding: "/onboarding",
 } as const;

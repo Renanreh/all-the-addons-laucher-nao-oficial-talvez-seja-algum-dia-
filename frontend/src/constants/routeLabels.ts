@@ -2,6 +2,7 @@ import { ROUTES } from "./routes";
 
 export const ROUTE_LABEL_KEYS: Record<string, string> = {
   [ROUTES.home]: "nav.home",
+  [ROUTES.ataMc]: "ATA MC",
   [ROUTES.download]: "downloadmodal.download_button",
   [ROUTES.downloadTasks]: "download_manager.title",
   [ROUTES.install]: "nav.local_install",

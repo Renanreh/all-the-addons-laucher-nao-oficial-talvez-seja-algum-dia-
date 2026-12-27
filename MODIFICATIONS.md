@@ -14,3 +14,12 @@ Licensed under GPL-3.0-only (see COPYING and THIRD_PARTY_NOTICES). No warranty.
 
 Data folders, instance lock and internal identifiers keep the LeviLauncher
 names, so existing settings and instances carry over.
+
+## Changes made on 2026-12-27
+- "Criar Pack": packs of mods and addons with compatibility checks.
+- Built-in main menu resource pack (optional, in Appearance settings).
+
+## Interface update (2026-12-27)
+- Single-image wallpaper picker (PNG/JPG/WebP) and reset to default
+- Seven navigation layout presets
+- ATA MC tab to toggle and install the C++ mods of the selected instance
