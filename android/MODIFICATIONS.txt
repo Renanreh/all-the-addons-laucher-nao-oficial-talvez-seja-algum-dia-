@@ -6,3 +6,6 @@ https://github.com/LiteLDev/LeviLaunchroid  (commit b2be0e4bf9c44631a24d595f4c90
 Modified in 2026: name and logo changed; Discord integration, Firebase data collection and
 the self-updater disabled. The Google Play ownership check is unchanged.
 Not affiliated with Mojang, Microsoft or LiteLDev.
+
+Also: cloud wallpaper and amber accent by default, and a "Modo FPS" preset in the game
+options editor.
