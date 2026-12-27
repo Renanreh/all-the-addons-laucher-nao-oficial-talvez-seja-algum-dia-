@@ -1,0 +1,8 @@
+All the Addons (Android test build)
+
+Based on LeviLaunchroid / LeviLauncher for Android by LiteLDev, Apache License 2.0.
+https://github.com/LiteLDev/LeviLaunchroid  (commit b2be0e4bf9c44631a24d595f4c900ffed12e637c)
+
+Modified in 2026: name and logo changed; Discord integration, Firebase data collection and
+the self-updater disabled. The Google Play ownership check is unchanged.
+Not affiliated with Mojang, Microsoft or LiteLDev.

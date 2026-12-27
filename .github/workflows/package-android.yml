@@ -1,0 +1,68 @@
+name: Package All the Addons Android
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download the Android launcher source
+        run: |
+          git init upstream
+          cd upstream
+          git remote add origin https://github.com/LiteLDev/LeviLaunchroid
+          git fetch --depth 1 origin b2be0e4bf9c44631a24d595f4c900ffed12e637c
+          git checkout FETCH_HEAD
+          git submodule update --init --recursive --depth 1
+
+      - name: Apply the All the Addons changes
+        run: |
+          python3 -m pip install pillow
+          python3 android/patch.py upstream
+
+      - uses: actions/setup-java@v6
+        with:
+          java-version: "21"
+          distribution: temurin
+
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: platform-tools
+
+      - name: Android tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null
+          sdkmanager "build-tools;35.0.0"
+
+      - uses: xmake-io/github-action-setup-xmake@v1
+        with:
+          xmake-version: "2.9.9"
+
+      - uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r28c
+          link-to-sdk: true
+
+      - name: Build the APK
+        working-directory: upstream
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Collect the package
+        run: |
+          mkdir dist
+          cp upstream/app/build/outputs/apk/debug/*.apk dist/AllTheAddons-teste.apk
+          cp upstream/LICENSE android/MODIFICATIONS.txt dist/
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AllTheAddons-Android
+          path: dist
+          if-no-files-found: error

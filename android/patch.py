@@ -1,0 +1,79 @@
+"""Turns a pinned LeviLaunchroid checkout into the All the Addons test build.
+Usage: python3 patch.py <checkout>. Fails loudly if the upstream code changed."""
+import json, pathlib, re, sys
+from PIL import Image
+
+root = pathlib.Path(sys.argv[1])
+here = pathlib.Path(__file__).resolve().parent
+main = root / "app/src/main"
+java = main / "java/org/levimc/launcher"
+NAME = "All the Addons"
+
+def sub(path, pattern, repl, count=1):
+    text = path.read_text(encoding="utf-8")
+    new, n = re.subn(pattern, repl, text, count=count)
+    if not n:
+        sys.exit(f"patch failed: {pattern!r} not found in {path}")
+    path.write_text(new, encoding="utf-8")
+
+# 1. Discord needs a private SDK: keep the class API, do nothing.
+(java / "core/discord/DiscordPresenceNative.java").unlink()
+(java / "core/discord/DiscordPresence.java").write_text("""package org.levimc.launcher.core.discord;
+
+import android.app.Application;
+
+/** Disabled in the All the Addons build (no Discord SDK). */
+public final class DiscordPresence {
+    private DiscordPresence() {}
+    public static void initialize(Application application) {}
+    public static boolean isConfigured() { return false; }
+    public static void refresh() {}
+    public static void shutdown() {}
+}
+""", encoding="utf-8")
+gradle = root / "app/build.gradle"
+sub(gradle, r"[ \t]*implementation files\('libs/discord_partner_sdk\.aar'\)\n", "")
+
+# 2. Firebase: placeholder project, nothing collected or uploaded.
+(root / "app/google-services.json").write_text(json.dumps({
+    "project_info": {"project_number": "000000000000", "project_id": "placeholder",
+                     "storage_bucket": "placeholder.appspot.com"},
+    "client": [{"client_info": {"mobilesdk_app_id": "1:000000000000:android:0000000000000000",
+                                "android_client_info": {"package_name": "org.levimc.launcher"}},
+                "oauth_client": [], "api_key": [{"current_key": "AIzaSyPlaceholderKey000000000000000000"}],
+                "services": {"appinvite_service": {"other_platform_oauth_client": []}}}],
+    "configuration_version": "1"}), encoding="utf-8")
+sub(gradle, r"(mappingFileUploadEnabled|nativeSymbolUploadEnabled) true", r"\1 false", count=0)
+sub(main / "AndroidManifest.xml", r"(<application\b[^>]*>)", r"""\1
+        <meta-data android:name="firebase_analytics_collection_deactivated" android:value="true" />
+        <meta-data android:name="firebase_crashlytics_collection_enabled" android:value="false" />""")
+
+# 3. Version, and no self-update back to the original app.
+sub(gradle, r"versionName getGitTag\(\)", 'versionName "1.0-teste"')
+updater = java / "util/GithubReleaseUpdater.java"
+for method in ("checkUpdate", "checkUpdateOnLaunch"):
+    sub(updater, rf"(public void {method}\(\)\s*\{{)", r"\1\n        if (Boolean.TRUE) return; // disabled: own build")
+
+# 4. Visible name, keeping credit to the original.
+for strings in (main / "res").glob("values*/strings*.xml"):
+    text = strings.read_text(encoding="utf-8")
+    text = re.sub(r'(<string name="app_name">)[^<]*(</string>)', rf"\g<1>{NAME}\g<2>", text)
+    text = re.sub(r'(<string name="eula_(?:title|message)">.*?)</string>',
+                  lambda m: m.group(1).replace("LeviLauncher", NAME) +
+                  ("\\n\\nBased on LeviLauncher by LiteLDev (Apache-2.0), modified in 2026."
+                   if 'eula_message' in m.group(1) else "") + "</string>", text, flags=re.S)
+    strings.write_text(text, encoding="utf-8")
+
+# 5. Logo.
+logo = Image.open(here / "icon.png").convert("RGBA")
+done = 0
+for png in (main / "res").glob("drawable*/ic_leaf_logo.png"):
+    size = max(Image.open(png).size)
+    logo.resize((size, size), Image.LANCZOS).save(png)
+    done += 1
+if not done:
+    sys.exit("patch failed: launcher icons not found")
+# A full-color logo would become a solid square as a themed icon.
+for xml in (main / "res").glob("mipmap*/ic_launcher*.xml"):
+    xml.write_text(re.sub(r"\s*<monochrome>.*?</monochrome>", "", xml.read_text(encoding="utf-8"), flags=re.S), encoding="utf-8")
+print(f"Patched: {NAME}, {done} icons")
