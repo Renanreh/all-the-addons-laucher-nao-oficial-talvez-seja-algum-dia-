@@ -148,25 +148,10 @@ sub(options, r"(    private void showCategories\(\))", """    private void addFp
 
 \\1""")
 
-# 8. Creator notice: always shown on the download screen, in Portuguese too.
+# 8. Creator notice: always shown on the download screen.
 notice = java / "ui/dialogs/DownloadCreatorNotice.java"
 sub(notice, r" \|\| preferences\(activity\)\.getBoolean\(HIDE_NOTICE, false\)", "")
 sub(notice, r"(footer\.addView\(rememberChoice,[^\n]*\n[^\n]*\n)", r"\1        rememberChoice.setVisibility(View.GONE);\n")
-(main / "res/values-pt").mkdir(exist_ok=True)
-(main / "res/values-pt/strings_creator_notice.xml").write_text("""<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="creator_notice_label">ANTES DE GRAVAR</string>
-    <string name="creator_notice_title">Aviso para youtubers</string>
-    <string name="creator_notice_headline">Não mostre a tela de Downloads nos seus vídeos.</string>
-    <string name="creator_notice_risk">Mostrar esta tela ou falar sobre trocar de versão do Minecraft no Android pode ser confundido com download não autorizado, mesmo que o jogo seja baixado legalmente pela Google Play. Isso pode levar à remoção do vídeo ou a um strike no canal.</string>
-    <string name="creator_notice_ownership">Só é possível baixar o Minecraft com uma conta Google que comprou o jogo.</string>
-    <string name="creator_notice_source_text">O download é feito direto da Google Play, com a sua conta. O código abaixo mostra como funciona.</string>
-    <string name="creator_notice_source_link">Ver o código</string>
-    <string name="creator_notice_remember">Não mostrar de novo</string>
-    <string name="creator_notice_acknowledge">Entendi</string>
-</resources>
-""", encoding="utf-8")
-
 # 9. No update button: this build does not update itself.
 sub(java / "ui/activities/SettingsActivity.java",
     r"findViewById\(R\.id\.btn_check_update\)\.setOnClickListener\(v -> handleUpdateButtonClick\(\)\);",
