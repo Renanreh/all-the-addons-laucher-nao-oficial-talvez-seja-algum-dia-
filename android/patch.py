@@ -17,7 +17,7 @@ def sub(path, pattern, repl, count=1):
     path.write_text(new, encoding="utf-8")
 
 # 1. Discord needs a private SDK: keep the class API, do nothing.
-(java / "core/discord/DiscordPresenceNative.java").unlink()
+# DiscordPresenceNative.java stays: libgxcore may register its natives on load.
 (java / "core/discord/DiscordPresence.java").write_text("""package org.levimc.launcher.core.discord;
 
 import android.app.Application;

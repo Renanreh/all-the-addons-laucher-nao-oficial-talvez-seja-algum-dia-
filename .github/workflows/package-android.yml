@@ -45,9 +45,16 @@ jobs:
           xmake-version: "2.9.9"
 
       - uses: nttld/setup-ndk@v1
+        id: ndk
         with:
           ndk-version: r28c
           link-to-sdk: true
+
+      # libgxcore.so (required to start Minecraft) links against the private Discord SDK.
+      # Provide our own empty replacement with the same function names; Discord stays off.
+      - name: Build the Discord replacement library
+        run: |
+          bash android/build_discord_stub.sh upstream "${{ steps.ndk.outputs.ndk-path }}/toolchains/llvm/prebuilt/linux-x86_64/bin"
 
       - name: Build the APK
         working-directory: upstream
@@ -57,6 +64,10 @@ jobs:
 
       - name: Collect the package
         run: |
+          unzip -l upstream/app/build/outputs/apk/debug/*.apk | tee /tmp/apk.txt | grep "lib/arm64-v8a"
+          for lib in libgxcore.so libdiscord_partner_sdk.so libc++_shared.so libpreloader.so; do
+            grep -q "lib/arm64-v8a/$lib" /tmp/apk.txt || { echo "::error::$lib is missing from the APK"; exit 1; }
+          done
           mkdir dist
           cp upstream/app/build/outputs/apk/debug/*.apk dist/AllTheAddons-teste.apk
           cp upstream/LICENSE android/MODIFICATIONS.txt dist/
