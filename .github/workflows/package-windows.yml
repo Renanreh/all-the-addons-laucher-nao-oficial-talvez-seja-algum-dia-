@@ -104,7 +104,7 @@ jobs:
           wails3 generate webview2bootstrapper -dir "$root\build\windows\inno"
           node build/windows/download-vcredist.mjs amd64 "$root\build\windows\inno"
           Push-Location build/windows/inno
-          iscc /DAppName="AllTheAddonsLauncher" /DAppPublisher="Glauss Studios" /DAppArch="amd64" /DAppBinaryPath="$root\bin\AllTheAddonsLauncher.exe" project.iss
+          iscc /DAppName="AllTheAddonsLauncher" /DAppPublisher="Glauss Studios" /DAppArch="amd64" /DAppBinaryPath="$root\bin\LeviLauncher.exe" project.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
           Pop-Location
 

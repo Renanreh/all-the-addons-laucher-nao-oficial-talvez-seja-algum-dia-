@@ -30,4 +30,4 @@ names, so existing settings and instances carry over.
 - Performance mode (lighter graphics options and higher process priority).
 - CurseForge addons installed by the launcher are updated every five days.
   This needs a Glauss Studios CurseForge key; the upstream key is not shipped.
-- Upstream self-update disabled, own installer identity.
+- Own installer identity.
