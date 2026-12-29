@@ -23,3 +23,11 @@ names, so existing settings and instances carry over.
 - Single-image wallpaper picker (PNG/JPG/WebP) and reset to default
 - Seven navigation layout presets
 - ATA MC tab to toggle and install the C++ mods of the selected instance
+
+## Glauss Studios update (December 2026)
+
+- Home buttons for LeviMC and CurseForge; the Criar Pack screens were removed.
+- Performance mode (lighter graphics options and higher process priority).
+- CurseForge addons installed by the launcher are updated every five days.
+  This needs a Glauss Studios CurseForge key; the upstream key is not shipped.
+- Upstream self-update disabled, own installer identity.

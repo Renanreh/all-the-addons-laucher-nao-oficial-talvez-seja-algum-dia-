@@ -38,7 +38,6 @@ import {
 
 import { AdaptiveDropdownPopover } from "@/components/AdaptivePopover";
 import { BalancedTabList } from "@/components/BalancedTabList";
-import { AtdPacks } from "@/components/AtdPacks";
 export const InstanceSelectPage: React.FC<{ refresh?: () => void }> = (
   props,
 ) => {
@@ -364,14 +363,6 @@ export const InstanceSelectPage: React.FC<{ refresh?: () => void }> = (
                         </Dropdown.Menu>
                       </AdaptiveDropdownPopover>
                     </Dropdown>
-                </div>
-                <div className="shrink-0">
-                  <AtdPacks
-                    instances={Array.from(localVersionMap.values()).map((v: any) => ({
-                      name: String(v.name || ""),
-                      version: String(v.version || ""),
-                    }))}
-                  />
                 </div>
               </div>
             </Card.Header>

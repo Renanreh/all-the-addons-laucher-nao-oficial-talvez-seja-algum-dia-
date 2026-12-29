@@ -49,6 +49,7 @@ import {
   GetPackageReadme,
   EnsureArke,
 } from "bindings/github.com/liteldev/LeviLauncher/internal/app/minecraft";
+import { Track } from "bindings/github.com/liteldev/LeviLauncher/internal/app/ataservice";
 import { isCurseForgeShader } from "@/utils/curseForgeShaders";
 import {
   GetContentRoots,
@@ -323,6 +324,20 @@ const CurseForgeModPage: React.FC = () => {
   // installAsPackage installs the file as the package curseforge.com/<id>
   // of the project, which the package manager tracks (with the required
   // dependencies of the file).
+  // Remembered so the launcher can update the addon later.
+  const trackForUpdates = (file: ModFile, version: string, route: string, player: string) => {
+    void Track(
+      version,
+      Number(file.modId || id),
+      Number(file.id),
+      Number(file.releaseType || 0),
+      route,
+      player,
+      file.fileName,
+      file.gameVersions || [],
+    ).catch((e: unknown) => console.warn("Failed to track the addon", e));
+  };
+
   const installAsPackage = async (file: ModFile, version: string) => {
     const projectId = Number(file.modId || id);
     const siblings = (fileGroups[String(file.id)] || [])
@@ -358,6 +373,7 @@ const CurseForgeModPage: React.FC = () => {
           }
         },
       );
+      trackForUpdates(file, version, "package", "");
       setInstalledAsPackage(true);
       setInstallStep("success");
       void refreshPackages();
@@ -672,6 +688,9 @@ const CurseForgeModPage: React.FC = () => {
         throw new Error(err);
       }
 
+      if (installTarget && (type === "mcaddon" || type === "mcpack")) {
+        trackForUpdates(installTarget, version, "import", type === "mcaddon" ? player : "");
+      }
       setInstallStep("success");
     } catch (e: any) {
       setInstallError(e.message || "Import failed");

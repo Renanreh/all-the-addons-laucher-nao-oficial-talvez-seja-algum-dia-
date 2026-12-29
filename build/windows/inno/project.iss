@@ -31,30 +31,30 @@
   #error "Unsupported AppArch. Use amd64 or arm64."
 #endif
 
-#define AppUrl "https://github.com/LiteLDev/LeviLauncher"
+#define AppUrl "https://github.com/Renanreh/all-the-addons-laucher-nao-oficial-talvez-seja-algum-dia-"
 #define VCRuntimeFile "vc_redist." + VCRuntimeArch + ".exe"
 
 [Setup]
 ChangesAssociations=yes
-AppId=org.levimc.launcher
-AppName={#AppName}
+AppId=com.glaussstudios.alltheaddons
+AppName=All the Addons
 AppVersion={#AppVersion}
 AppPublisher={#AppPublisher}
 AppPublisherURL={#AppUrl}
-AppSupportURL={#AppUrl}/issues
-AppUpdatesURL={#AppUrl}/releases
-AppCopyright=(c) 2024-2026, LeviMC
+AppSupportURL={#AppUrl}
+AppUpdatesURL={#AppUrl}
+AppCopyright=(c) 2024-2026 LeviMC; modifications (c) 2026 Glauss Studios
 ; GPLv3 section 9 grants the right to run the program without accepting the
 ; license, so the text is shown for information instead of as an install gate.
 InfoBeforeFile=..\..\..\COPYING
 DefaultDirName={code:GetDefaultInstallDir|{autopf64}\{#AppPublisher}\{#AppName}}
-DefaultGroupName={#AppName}
+DefaultGroupName=All the Addons
 PrivilegesRequired=admin
 OutputDir=..\..\..\bin
 OutputBaseFilename={#AppName}-{#AppArch}-installer
 SetupIconFile=..\icon.ico
 UninstallDisplayIcon={app}\{#AppExeName}
-UninstallDisplayName={#AppName}
+UninstallDisplayName=All the Addons
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
@@ -77,7 +77,7 @@ ArchitecturesInstallIn64BitMode={#AllowedArchitectures}
 VersionInfoVersion={#AppVersion}
 VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppName} Installer
-VersionInfoCopyright=(c) 2024-2026, LeviMC
+VersionInfoCopyright=(c) 2024-2026 LeviMC; modifications (c) 2026 Glauss Studios
 VersionInfoProductName={#AppName}
 VersionInfoProductVersion={#AppVersion}
 ShowLanguageDialog=auto
@@ -100,16 +100,16 @@ simpchinese.WelcomeFontName=Microsoft YaHei UI
 english.WelcomeDescription=Manage your Minecraft Bedrock versions, instances and mods.%n%nVersion %1 · %2%n%nSetup will check and install the required runtime components.
 english.PreparingEnvironment=Checking your environment
 english.PreparingComponents=Installing required components
-english.PreparingLauncher=Preparing LeviLauncher
+english.PreparingLauncher=Preparing All the Addons Launcher
 english.CheckingRuntimes=Checking Microsoft Visual C++ and WebView2 runtimes...
-english.RuntimesReady=Your environment is ready. LeviLauncher will be installed next.
+english.RuntimesReady=Your environment is ready. All the Addons Launcher will be installed next.
 english.UninstallInstallersDetail=Cache · Downloaded game installation packages.
 english.UninstallBackupsDetail=Backups · Backup archives of your instances.
 english.UninstallVersionsDetail=Instances · Includes worlds, mods and other instance data.
 english.UninstallContinue=Continue uninstall
 english.InstallVCRuntime=Installing Microsoft Visual C++ Runtime...
 english.InstallWebView2=Installing WebView2 Runtime...
-english.RuntimeRestartNotice=LeviLauncher has been installed.%n%nThe following components reported that Windows needs to restart to complete their setup:%n%1%n%nYou can restart your computer later.
+english.RuntimeRestartNotice=All the Addons Launcher has been installed.%n%nThe following components reported that Windows needs to restart to complete their setup:%n%1%n%nYou can restart your computer later.
 english.RuntimeInstallFailed=Could not install %1 (error %2).
 english.RuntimeInstallerBusy=Another installation is already running. Waiting for it to finish (up to %1 s)...
 english.RuntimeInstallRetry=Wait for any other installer or Windows Update to finish, check your Internet connection, then click Retry.
@@ -128,16 +128,16 @@ english.UninstallNoOptionalData=No optional BaseRoot cleanup targets were found.
 simpchinese.WelcomeDescription=管理 Minecraft 基岩版的游戏版本、实例与模组。%n%n版本 %1 · %2%n%n安装程序将自动检查并安装所需的运行环境。
 simpchinese.PreparingEnvironment=正在检查运行环境
 simpchinese.PreparingComponents=正在安装所需组件
-simpchinese.PreparingLauncher=正在准备安装 LeviLauncher
+simpchinese.PreparingLauncher=正在准备安装 All the Addons Launcher
 simpchinese.CheckingRuntimes=正在检查 Microsoft Visual C++ 和 WebView2 运行环境...
-simpchinese.RuntimesReady=运行环境已就绪，即将安装 LeviLauncher。
+simpchinese.RuntimesReady=运行环境已就绪，即将安装 All the Addons Launcher。
 simpchinese.UninstallInstallersDetail=Cache · 已下载的游戏安装包。
 simpchinese.UninstallBackupsDetail=Backups · 游戏实例的备份文件。
 simpchinese.UninstallVersionsDetail=Instances · 包含存档、模组及其他实例数据。
 simpchinese.UninstallContinue=继续卸载
 simpchinese.InstallVCRuntime=正在安装 Microsoft Visual C++ 运行库...
 simpchinese.InstallWebView2=正在安装 WebView2 运行时...
-simpchinese.RuntimeRestartNotice=LeviLauncher 已安装完成。%n%n以下组件报告需要重启 Windows，以完成运行环境的安装或更新：%n%1%n%n你可以选择稍后重启电脑。
+simpchinese.RuntimeRestartNotice=All the Addons Launcher 已安装完成。%n%n以下组件报告需要重启 Windows，以完成运行环境的安装或更新：%n%1%n%n你可以选择稍后重启电脑。
 simpchinese.RuntimeInstallFailed=无法安装 %1（错误 %2）。
 simpchinese.RuntimeInstallerBusy=另一个安装程序正在运行，正在等待它完成（最多 %1 秒）...
 simpchinese.RuntimeInstallRetry=请等待其他安装程序或 Windows 更新结束，并检查网络连接，然后点击“重试”。
@@ -156,16 +156,16 @@ simpchinese.UninstallNoOptionalData=未发现可选的 BaseRoot 清理目标，�
 japanese.WelcomeDescription=Minecraft Bedrock のバージョン、インスタンス、Mod を管理します。%n%nバージョン %1 · %2%n%n必要なランタイムを確認し、インストールします。
 japanese.PreparingEnvironment=実行環境を確認しています
 japanese.PreparingComponents=必要なコンポーネントをインストールしています
-japanese.PreparingLauncher=LeviLauncher のインストールを準備しています
+japanese.PreparingLauncher=All the Addons Launcher のインストールを準備しています
 japanese.CheckingRuntimes=Microsoft Visual C++ と WebView2 のランタイムを確認しています...
-japanese.RuntimesReady=実行環境の準備ができました。続いて LeviLauncher をインストールします。
+japanese.RuntimesReady=実行環境の準備ができました。続いて All the Addons Launcher をインストールします。
 japanese.UninstallInstallersDetail=Cache · ダウンロード済みのゲームインストールパッケージ。
 japanese.UninstallBackupsDetail=Backups · ゲームインスタンスのバックアップ。
 japanese.UninstallVersionsDetail=Instances · ワールド、Mod、その他のインスタンスデータを含みます。
 japanese.UninstallContinue=アンインストールを続行
 japanese.InstallVCRuntime=Microsoft Visual C++ ランタイムをインストールしています...
 japanese.InstallWebView2=WebView2 ランタイムをインストールしています...
-japanese.RuntimeRestartNotice=LeviLauncher のインストールが完了しました。%n%n次のコンポーネントは、セットアップを完了するために Windows の再起動を要求しています:%n%1%n%nコンピューターは後で再起動できます。
+japanese.RuntimeRestartNotice=All the Addons Launcher のインストールが完了しました。%n%n次のコンポーネントは、セットアップを完了するために Windows の再起動を要求しています:%n%1%n%nコンピューターは後で再起動できます。
 japanese.RuntimeInstallFailed=%1 をインストールできませんでした（エラー %2）。
 japanese.RuntimeInstallerBusy=別のインストールが実行中です。完了を待っています（最大 %1 秒）...
 japanese.RuntimeInstallRetry=他のインストーラーや Windows Update の完了を待ち、インターネット接続を確認してから「再試行」をクリックしてください。
@@ -184,16 +184,16 @@ japanese.UninstallNoOptionalData=削除対象の BaseRoot データが見つか�
 korean.WelcomeDescription=Minecraft Bedrock 버전, 인스턴스, 모드를 관리합니다.%n%n버전 %1 · %2%n%n설치 프로그램이 필요한 런타임을 확인하고 설치합니다.
 korean.PreparingEnvironment=실행 환경 확인 중
 korean.PreparingComponents=필수 구성 요소 설치 중
-korean.PreparingLauncher=LeviLauncher 설치 준비 중
+korean.PreparingLauncher=All the Addons Launcher 설치 준비 중
 korean.CheckingRuntimes=Microsoft Visual C++ 및 WebView2 런타임을 확인하는 중...
-korean.RuntimesReady=실행 환경이 준비되었습니다. 이제 LeviLauncher를 설치합니다.
+korean.RuntimesReady=실행 환경이 준비되었습니다. 이제 All the Addons Launcher를 설치합니다.
 korean.UninstallInstallersDetail=Cache · 다운로드한 게임 설치 패키지.
 korean.UninstallBackupsDetail=Backups · 게임 인스턴스의 백업 파일.
 korean.UninstallVersionsDetail=Instances · 월드, 모드 및 기타 인스턴스 데이터가 포함됩니다.
 korean.UninstallContinue=제거 계속
 korean.InstallVCRuntime=Microsoft Visual C++ 런타임을 설치하는 중...
 korean.InstallWebView2=WebView2 런타임을 설치하는 중...
-korean.RuntimeRestartNotice=LeviLauncher 설치가 완료되었습니다.%n%n다음 구성 요소의 설치 또는 업데이트를 완료하려면 Windows를 다시 시작해야 합니다:%n%1%n%n컴퓨터를 나중에 다시 시작할 수 있습니다.
+korean.RuntimeRestartNotice=All the Addons Launcher 설치가 완료되었습니다.%n%n다음 구성 요소의 설치 또는 업데이트를 완료하려면 Windows를 다시 시작해야 합니다:%n%1%n%n컴퓨터를 나중에 다시 시작할 수 있습니다.
 korean.RuntimeInstallFailed=%1을(를) 설치할 수 없습니다(오류 %2).
 korean.RuntimeInstallerBusy=다른 설치가 진행 중입니다. 완료될 때까지 기다리는 중(최대 %1초)...
 korean.RuntimeInstallRetry=다른 설치 프로그램이나 Windows 업데이트가 끝날 때까지 기다린 후 인터넷 연결을 확인하고 [다시 시도]를 클릭하십시오.
@@ -212,16 +212,16 @@ korean.UninstallNoOptionalData=삭제할 수 있는 BaseRoot 데이터를 찾지
 russian.WelcomeDescription=Управляйте версиями Minecraft Bedrock, сборками игры и модами.%n%nВерсия %1 · %2%n%nПрограмма установки проверит и установит необходимые компоненты.
 russian.PreparingEnvironment=Проверка среды выполнения
 russian.PreparingComponents=Установка необходимых компонентов
-russian.PreparingLauncher=Подготовка к установке LeviLauncher
+russian.PreparingLauncher=Подготовка к установке All the Addons Launcher
 russian.CheckingRuntimes=Проверка сред выполнения Microsoft Visual C++ и WebView2...
-russian.RuntimesReady=Среда готова. Далее будет установлен LeviLauncher.
+russian.RuntimesReady=Среда готова. Далее будет установлен All the Addons Launcher.
 russian.UninstallInstallersDetail=Cache · Загруженные установочные пакеты игры.
 russian.UninstallBackupsDetail=Backups · Резервные копии сборок игры.
 russian.UninstallVersionsDetail=Instances · Включает миры, моды и другие данные сборок.
 russian.UninstallContinue=Продолжить удаление
 russian.InstallVCRuntime=Установка среды выполнения Microsoft Visual C++...
 russian.InstallWebView2=Установка среды выполнения WebView2...
-russian.RuntimeRestartNotice=LeviLauncher установлен.%n%nДля завершения установки следующих компонентов требуется перезагрузка Windows:%n%1%n%nВы можете перезагрузить компьютер позже.
+russian.RuntimeRestartNotice=All the Addons Launcher установлен.%n%nДля завершения установки следующих компонентов требуется перезагрузка Windows:%n%1%n%nВы можете перезагрузить компьютер позже.
 russian.RuntimeInstallFailed=Не удалось установить %1 (ошибка %2).
 russian.RuntimeInstallerBusy=Уже выполняется другая установка. Ожидание её завершения (до %1 с)...
 russian.RuntimeInstallRetry=Дождитесь завершения другой установки или Центра обновления Windows, проверьте подключение к Интернету и нажмите «Повтор».
@@ -240,16 +240,16 @@ russian.UninstallNoOptionalData=Данные BaseRoot для необязате�
 french.WelcomeDescription=Gérez vos versions de Minecraft Bedrock, vos instances et vos mods.%n%nVersion %1 · %2%n%nLe programme vérifiera et installera les composants requis.
 french.PreparingEnvironment=Vérification de l'environnement
 french.PreparingComponents=Installation des composants requis
-french.PreparingLauncher=Préparation de LeviLauncher
+french.PreparingLauncher=Préparation de All the Addons Launcher
 french.CheckingRuntimes=Vérification des runtimes Microsoft Visual C++ et WebView2...
-french.RuntimesReady=L'environnement est prêt. LeviLauncher sera installé ensuite.
+french.RuntimesReady=L'environnement est prêt. All the Addons Launcher sera installé ensuite.
 french.UninstallInstallersDetail=Cache · Paquets d'installation du jeu téléchargés.
 french.UninstallBackupsDetail=Backups · Archives de sauvegarde de vos instances.
 french.UninstallVersionsDetail=Instances · Inclut les mondes, les mods et les autres données d'instance.
 french.UninstallContinue=Continuer la désinstallation
 french.InstallVCRuntime=Installation du runtime Microsoft Visual C++...
 french.InstallWebView2=Installation du runtime WebView2...
-french.RuntimeRestartNotice=LeviLauncher est installé.%n%nLes composants suivants demandent un redémarrage de Windows pour terminer leur installation :%n%1%n%nVous pouvez redémarrer votre ordinateur plus tard.
+french.RuntimeRestartNotice=All the Addons Launcher est installé.%n%nLes composants suivants demandent un redémarrage de Windows pour terminer leur installation :%n%1%n%nVous pouvez redémarrer votre ordinateur plus tard.
 french.RuntimeInstallFailed=Impossible d'installer %1 (erreur %2).
 french.RuntimeInstallerBusy=Une autre installation est déjà en cours. Attente de sa fin (jusqu'à %1 s)...
 french.RuntimeInstallRetry=Attendez la fin de l'autre installation ou de Windows Update, vérifiez votre connexion Internet, puis cliquez sur Réessayer.
@@ -268,16 +268,16 @@ french.UninstallNoOptionalData=Aucune donnée BaseRoot facultative à nettoyer n
 german.WelcomeDescription=Verwalten Sie Minecraft-Bedrock-Versionen, Spielinstanzen und Mods.%n%nVersion %1 · %2%n%nDas Setup prüft und installiert die erforderlichen Laufzeitkomponenten.
 german.PreparingEnvironment=Laufzeitumgebung wird geprüft
 german.PreparingComponents=Erforderliche Komponenten werden installiert
-german.PreparingLauncher=LeviLauncher wird vorbereitet
+german.PreparingLauncher=All the Addons Launcher wird vorbereitet
 german.CheckingRuntimes=Microsoft Visual C++ und WebView2 werden geprüft...
-german.RuntimesReady=Die Umgebung ist bereit. Als Nächstes wird LeviLauncher installiert.
+german.RuntimesReady=Die Umgebung ist bereit. Als Nächstes wird All the Addons Launcher installiert.
 german.UninstallInstallersDetail=Cache · Heruntergeladene Installationspakete des Spiels.
 german.UninstallBackupsDetail=Backups · Sicherungsarchive Ihrer Spielinstanzen.
 german.UninstallVersionsDetail=Instances · Enthält Welten, Mods und weitere Instanzdaten.
 german.UninstallContinue=Deinstallation fortsetzen
 german.InstallVCRuntime=Microsoft Visual C++ Runtime wird installiert...
 german.InstallWebView2=WebView2-Runtime wird installiert...
-german.RuntimeRestartNotice=LeviLauncher wurde installiert.%n%nDie folgenden Komponenten benötigen einen Windows-Neustart, um ihre Installation abzuschließen:%n%1%n%nSie können den Computer später neu starten.
+german.RuntimeRestartNotice=All the Addons Launcher wurde installiert.%n%nDie folgenden Komponenten benötigen einen Windows-Neustart, um ihre Installation abzuschließen:%n%1%n%nSie können den Computer später neu starten.
 german.RuntimeInstallFailed=%1 konnte nicht installiert werden (Fehler %2).
 german.RuntimeInstallerBusy=Eine andere Installation läuft bereits. Es wird auf deren Abschluss gewartet (bis zu %1 s)...
 german.RuntimeInstallRetry=Warten Sie, bis die andere Installation oder Windows Update abgeschlossen ist, prüfen Sie Ihre Internetverbindung und klicken Sie dann auf Wiederholen.
@@ -296,16 +296,16 @@ german.UninstallNoOptionalData=Es wurden keine optionalen BaseRoot-Daten zum Ber
 spanish.WelcomeDescription=Gestiona tus versiones de Minecraft Bedrock, instancias y mods.%n%nVersión %1 · %2%n%nEl instalador comprobará e instalará los componentes necesarios.
 spanish.PreparingEnvironment=Comprobando el entorno
 spanish.PreparingComponents=Instalando los componentes necesarios
-spanish.PreparingLauncher=Preparando LeviLauncher
+spanish.PreparingLauncher=Preparando All the Addons Launcher
 spanish.CheckingRuntimes=Comprobando los entornos de Microsoft Visual C++ y WebView2...
-spanish.RuntimesReady=El entorno está listo. A continuación se instalará LeviLauncher.
+spanish.RuntimesReady=El entorno está listo. A continuación se instalará All the Addons Launcher.
 spanish.UninstallInstallersDetail=Cache · Paquetes de instalación del juego descargados.
 spanish.UninstallBackupsDetail=Backups · Copias de seguridad de tus instancias.
 spanish.UninstallVersionsDetail=Instances · Incluye mundos, mods y otros datos de las instancias.
 spanish.UninstallContinue=Continuar desinstalación
 spanish.InstallVCRuntime=Instalando Microsoft Visual C++ Runtime...
 spanish.InstallWebView2=Instalando WebView2 Runtime...
-spanish.RuntimeRestartNotice=LeviLauncher se ha instalado.%n%nLos siguientes componentes requieren reiniciar Windows para completar su instalación:%n%1%n%nPuedes reiniciar el equipo más tarde.
+spanish.RuntimeRestartNotice=All the Addons Launcher se ha instalado.%n%nLos siguientes componentes requieren reiniciar Windows para completar su instalación:%n%1%n%nPuedes reiniciar el equipo más tarde.
 spanish.RuntimeInstallFailed=No se pudo instalar %1 (error %2).
 spanish.RuntimeInstallerBusy=Ya hay otra instalación en curso. Esperando a que termine (hasta %1 s)...
 spanish.RuntimeInstallRetry=Espere a que termine la otra instalación o Windows Update, compruebe su conexión a Internet y haga clic en Reintentar.
@@ -332,8 +332,8 @@ Source: "MicrosoftEdgeWebview2Setup.exe"; Flags: dontcopy
 Source: "{#AppBinaryPath}"; DestDir: "{app}"; DestName: "{#AppExeName}"; Flags: ignoreversion
 
 [Icons]
-Name: "{group}\{#AppName}"; Filename: "{app}\{#AppExeName}"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
+Name: "{group}\All the Addons"; Filename: "{app}\{#AppExeName}"
+Name: "{autodesktop}\All the Addons"; Filename: "{app}\{#AppExeName}"; Tasks: desktopicon
 
 [Registry]
 ; levimc:// links, such as the install buttons on levimc.org/mods. HKA is
@@ -351,47 +351,47 @@ Root: HKA; Subkey: "Software\Classes\levimc\shell\open\command"; ValueType: stri
 
 ; Register LeviLauncher in Open With for Minecraft content, Levi mods and
 ; Levi modpacks (.mcmodpack).
-Root: HKA; Subkey: "Software\Classes\.mcpack\OpenWithProgids"; ValueType: string; ValueName: "LeviLauncher.mcpack"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcpack"; ValueType: string; ValueName: ""; ValueData: "Minecraft Pack"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcpack\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.mcaddon\OpenWithProgids"; ValueType: string; ValueName: "LeviLauncher.mcaddon"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcaddon"; ValueType: string; ValueName: ""; ValueData: "Minecraft Add-On"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcaddon\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.mcworld\OpenWithProgids"; ValueType: string; ValueName: "LeviLauncher.mcworld"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcworld"; ValueType: string; ValueName: ""; ValueData: "Minecraft World"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcworld\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.mctemplate\OpenWithProgids"; ValueType: string; ValueName: "LeviLauncher.mctemplate"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mctemplate"; ValueType: string; ValueName: ""; ValueData: "Minecraft World Template"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mctemplate\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.mcmod\OpenWithProgids"; ValueType: string; ValueName: "LeviLauncher.mcmod"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcmod"; ValueType: string; ValueName: ""; ValueData: "Levi Mod Package"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcmod\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
-Root: HKA; Subkey: "Software\Classes\.mcmodpack\OpenWithProgids"; ValueType: string; ValueName: "LeviLauncher.mcmodpack"; ValueData: ""; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcmodpack"; ValueType: string; ValueName: ""; ValueData: "Levi Modpack"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\LeviLauncher.mcmodpack\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.mcpack\OpenWithProgids"; ValueType: string; ValueName: "AllTheAddons.mcpack"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcpack"; ValueType: string; ValueName: ""; ValueData: "Minecraft Pack"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcpack\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.mcaddon\OpenWithProgids"; ValueType: string; ValueName: "AllTheAddons.mcaddon"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcaddon"; ValueType: string; ValueName: ""; ValueData: "Minecraft Add-On"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcaddon\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.mcworld\OpenWithProgids"; ValueType: string; ValueName: "AllTheAddons.mcworld"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcworld"; ValueType: string; ValueName: ""; ValueData: "Minecraft World"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcworld\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.mctemplate\OpenWithProgids"; ValueType: string; ValueName: "AllTheAddons.mctemplate"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mctemplate"; ValueType: string; ValueName: ""; ValueData: "Minecraft World Template"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mctemplate\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.mcmod\OpenWithProgids"; ValueType: string; ValueName: "AllTheAddons.mcmod"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcmod"; ValueType: string; ValueName: ""; ValueData: "Levi Mod Package"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcmod\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
+Root: HKA; Subkey: "Software\Classes\.mcmodpack\OpenWithProgids"; ValueType: string; ValueName: "AllTheAddons.mcmodpack"; ValueData: ""; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcmodpack"; ValueType: string; ValueName: ""; ValueData: "Levi Modpack"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\AllTheAddons.mcmodpack\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#AppExeName}"" ""%1"""
 
 ; The shell names Open With entries from the executable's FileDescription when
 ; no FriendlyAppName is registered; that description is "A Minecraft Launcher".
-Root: HKA; Subkey: "Software\Classes\Applications\{#AppExeName}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#AppName}"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\Applications\{#AppExeName}"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "All the Addons"; Flags: uninsdeletevalue
 
-Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "LeviLauncher"; ValueData: "Software\LeviLauncher\Capabilities"; Flags: uninsdeletevalue
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#AppName}"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Minecraft Bedrock launcher";
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcpack"; ValueData: "LeviLauncher.mcpack"
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcaddon"; ValueData: "LeviLauncher.mcaddon"
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcworld"; ValueData: "LeviLauncher.mcworld"
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mctemplate"; ValueData: "LeviLauncher.mctemplate"
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcmod"; ValueData: "LeviLauncher.mcmod"
-Root: HKA; Subkey: "Software\LeviLauncher\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcmodpack"; ValueData: "LeviLauncher.mcmodpack"
+Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "AllTheAddons"; ValueData: "Software\AllTheAddons\Capabilities"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "All the Addons"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Minecraft Bedrock launcher";
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcpack"; ValueData: "AllTheAddons.mcpack"
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcaddon"; ValueData: "AllTheAddons.mcaddon"
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcworld"; ValueData: "AllTheAddons.mcworld"
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mctemplate"; ValueData: "AllTheAddons.mctemplate"
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcmod"; ValueData: "AllTheAddons.mcmod"
+Root: HKA; Subkey: "Software\AllTheAddons\Capabilities\FileAssociations"; ValueType: string; ValueName: ".mcmodpack"; ValueData: "AllTheAddons.mcmodpack"
 
 [Run]
 ; runasoriginaluser keeps the launcher out of the elevated setup session, so it
 ; reads and writes the signed-in user's AppData rather than the administrator's.
-Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{app}\{#AppExeName}"; Description: "{cm:LaunchProgram,All the Addons}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [Code]
 const
-  CurrentInnoUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\org.levimc.launcher_is1';
+  CurrentInnoUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\com.glaussstudios.alltheaddons_is1';
   LegacyNsisUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#AppPublisher}{#AppName}';
   LegacyNsisUninstallKeyAlt = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#AppName}';
   DialogMargin = 16;

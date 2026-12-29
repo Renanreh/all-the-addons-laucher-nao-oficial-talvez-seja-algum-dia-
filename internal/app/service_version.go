@@ -125,6 +125,7 @@ func (s *VersionService) LaunchVersionByName(name string) string {
 		return errCode
 	}
 	atdBeforeLaunch(name)
+	ataBeforeLaunch(name)
 	return s.launcher.Launch(s.launchContext(), name, true)
 }
 
@@ -136,6 +137,7 @@ func (s *VersionService) LaunchVersionByNameForce(name string) string {
 		return errCode
 	}
 	atdBeforeLaunch(name)
+	ataBeforeLaunch(name)
 	return s.launcher.Launch(s.launchContext(), name, false)
 }
 

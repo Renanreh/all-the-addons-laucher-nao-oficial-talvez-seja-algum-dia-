@@ -5,11 +5,11 @@
 	"info": {
 		"0000": {
 			"ProductVersion": "1.2.0-beta.7",
-			"CompanyName": "All the Addons",
+			"CompanyName": "Glauss Studios",
 			"FileDescription": "All the Addons Launcher, based on LeviLauncher",
-			"LegalCopyright": "(c) 2024-2026 LeviMC; modifications (c) 2026",
+			"LegalCopyright": "(c) 2024-2026 LeviMC; modifications (c) 2026 Glauss Studios",
 			"ProductName": "All the Addons Launcher",
-			"Comments": "Some Product Comments"
+			"Comments": "Modified version of LeviLauncher (GPL-3.0)"
 		}
 	}
 }

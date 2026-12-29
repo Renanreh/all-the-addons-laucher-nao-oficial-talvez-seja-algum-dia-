@@ -16,6 +16,7 @@ import { AnalyticsConsentModal } from "@/components/AnalyticsConsentModal";
 import { useTranslation } from "react-i18next";
 import { VersionStatusProvider } from "@/utils/VersionStatusContext";
 import { CurseForgeProvider } from "@/utils/CurseForgeContext";
+import { CurseForgeGate } from "@/components/CurseForgeGate";
 import { LeviLaminaProvider } from "@/utils/LeviLaminaContext";
 import * as minecraft from "bindings/github.com/liteldev/LeviLauncher/internal/app/minecraft";
 import { useTheme } from "next-themes";
@@ -410,11 +411,11 @@ function App() {
                               />
                               <Route
                                 path={ROUTES.curseForge}
-                                element={<CurseForgePage />}
+                                element={<CurseForgeGate><CurseForgePage /></CurseForgeGate>}
                               />
                               <Route
                                 path={ROUTES.curseForgeMod}
-                                element={<CurseForgeModPage />}
+                                element={<CurseForgeGate><CurseForgeModPage /></CurseForgeGate>}
                               />
                               <Route path={ROUTES.modCatalog} element={<ModCatalogPage />} />
                               <Route

@@ -35,6 +35,7 @@ import { ModCard } from "@/components/ModdedCard";
 import { ResourceManagementCard } from "@/components/ResourceManagementCard";
 import { usePackagesCount } from "@/hooks/usePackagesCount";
 import { ContentDownloadCard } from "@/components/ContentDownloadCard";
+import { AtaPanel } from "@/components/AtaPanel";
 import { Browser, System } from "@wailsio/runtime";
 import { QuitLauncher } from "bindings/github.com/liteldev/LeviLauncher/internal/app/minecraft";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -255,7 +256,7 @@ export const LauncherPage = (args: any) => {
       {/* With the cards side by side (home-row) the page does not scroll:
           the cards take the room left and scroll their own lists. */}
       <PageContainer
-        className={cn("relative home-row:!overflow-y-hidden", isAnimating ? "overflow-hidden" : "")}
+        className={cn("relative", isAnimating ? "overflow-hidden" : "")}
         animate={false}
       >
         <section className="atd-home-banner" aria-label="All the Addons">
@@ -266,12 +267,15 @@ export const LauncherPage = (args: any) => {
             <div className="atd-current">Modpack atual<br /><strong>{displayName || currentVersionName || "Nenhuma instância selecionada"}</strong></div>
           </div>
           <nav className="atd-menu" aria-label="Conteúdo">
-            <button type="button" onClick={() => navigate(ROUTES.instances)}>Modpacks / instâncias</button>
+            <button type="button" onClick={() => navigate(ROUTES.instances)}>Instâncias</button>
             <button type="button" onClick={() => navigate(ROUTES.contentPackages)}>Conteúdo instalado</button>
             <button type="button" onClick={() => navigate(ROUTES.contentResourcePacks)}>Addons e recursos</button>
             <button type="button" onClick={() => navigate(ROUTES.mods)}>Mods</button>
             <button type="button" onClick={() => navigate(ROUTES.ataMc)}>ATA MC (mods C++)</button>
+            <button type="button" onClick={() => navigate(ROUTES.modCatalog)}>LeviMC</button>
+            <button type="button" onClick={() => navigate(ROUTES.curseForge)}>CurseForge</button>
           </nav>
+          <AtaPanel />
         </section>
         {/* Hero Launch Card */}
         <motion.div
@@ -773,14 +777,14 @@ export const LauncherPage = (args: any) => {
             scroll their lists when short of room. Stacked (narrow windows),
             the cards keep their own height and the page scrolls, with its
             padding below the last one. */}
-        <div className="home-cards shrink-0 home-row:shrink home-row:flex-1 home-row:min-h-0 grid grid-cols-1 home-row:grid-cols-3 home-row:grid-rows-[minmax(0,1fr)] gap-4 items-stretch">
+        <div className="home-cards shrink-0 grid grid-cols-1 home-row:grid-cols-3 gap-4 items-stretch">
           {/* Mod Card */}
           <motion.div
             data-material-motion
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="flex flex-col h-[14.5rem] home-row:h-auto home-row:min-h-0"
+            className="flex flex-col h-[14.5rem]"
           >
             <ModCard
               localVersionMap={localVersionMap}
@@ -794,7 +798,7 @@ export const LauncherPage = (args: any) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="flex flex-col h-[14.5rem] home-row:h-auto home-row:min-h-0"
+            className="flex flex-col h-[14.5rem]"
           >
             <ResourceManagementCard
               counts={{
@@ -815,7 +819,7 @@ export const LauncherPage = (args: any) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="flex flex-col h-[14.5rem] home-row:h-auto home-row:min-h-0"
+            className="flex flex-col h-[14.5rem]"
             onAnimationComplete={() => setIsAnimating(false)}
           >
             <ContentDownloadCard />

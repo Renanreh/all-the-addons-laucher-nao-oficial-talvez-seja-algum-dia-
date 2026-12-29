@@ -76,9 +76,6 @@ func atdBeforeLaunch(name string) {
 	if err := atdpack.SyncMenu(in, atdMenuEnabled()); err != nil {
 		log.Printf("atd: menu pack: %v", err)
 	}
-	if err := atdpack.Sync(atdStore(), in); err != nil {
-		log.Printf("atd: pack activation: %v", err)
-	}
 }
 
 func (s *AtdService) ListItems() []atdpack.Item { return atdpack.Scan(atdInstances()) }

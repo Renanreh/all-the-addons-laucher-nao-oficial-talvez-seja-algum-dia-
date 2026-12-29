@@ -73,10 +73,6 @@ import { isAppxInstaller, normalizePackageType, normalizeVersionChannel, support
 import { AdaptiveDropdownPopover, AdaptiveSelectPopover } from "@/components/AdaptivePopover";
 type ItemType = VersionChannel;
 
-import {
-  ApplyPack,
-  ListPacks,
-} from "bindings/github.com/liteldev/LeviLauncher/internal/app/atdservice";
 
 const INSTALL_ISOLATION_PREFERENCE_KEY = "ll.install.enableIsolation";
 
@@ -144,15 +140,6 @@ export default function InstallPage() {
   const [installedFolderName, setInstalledFolderName] = useState<string>("");
   const [resultMsg, setResultMsg] = useState<string>("");
   const [customInstallerPath, setCustomInstallerPath] = useState<string>(() => String(location?.state?.installerPath || ""));
-  const [atdPacks, setAtdPacks] = useState<any[]>([]);
-  const [atdPackId, setAtdPackId] = useState("");
-  useEffect(() => {
-    void (async () => {
-      try {
-        setAtdPacks(((await ListPacks()) as any) || []);
-      } catch {}
-    })();
-  }, []);
   const packageType = customInstallerPath
     ? isAppxInstaller(customInstallerPath) ? "uwp" : "gdk"
     : normalizePackageType(location?.state?.packageType);
@@ -839,14 +826,6 @@ export default function InstallPage() {
               ];
         await refreshAll(itemsToRefresh as any);
       } catch {}
-      if (atdPackId) {
-        const applied: any = await ApplyPack(name, atdPackId);
-        toast(t("common.tip"), {
-          description: applied?.error || (applied?.notes || []).join(" "),
-          variant: applied?.error ? "warning" : "default",
-          timeout: 15000,
-        });
-      }
       setResultMsg(t("downloadpage.install.success") as unknown as string);
       setInstalledFolderName(name);
       setInstalling(false);
@@ -1566,22 +1545,6 @@ export default function InstallPage() {
                       </Switch.Content>
                     </Switch>
                   </div>
-                  {atdPacks.length > 0 && (
-                    <label className="flex flex-col gap-1 p-3 rounded-2xl border border-border text-sm font-medium">
-                      Modpack (opcional)
-                      <select
-                        className="rounded-lg border border-border bg-surface px-2 py-1 text-foreground"
-                        value={atdPackId}
-                        onChange={(e) => {
-                          setAtdPackId(e.target.value);
-                          if (e.target.value) setInstallIsolation(true);
-                        }}
-                      >
-                        <option value="">Nenhum</option>
-                        {atdPacks.map((p) => <option key={p.id} value={p.id}>{p.name} ({p.gameVersion})</option>)}
-                      </select>
-                    </label>
-                  )}
                   {!isUWP && installIsolation && (
                     <div className="flex items-center justify-between p-3 rounded-2xl bg-surface/50 dark:bg-surface-secondary/10 border border-border dark:border-white/5">
                       <div className="min-w-0">

@@ -167,6 +167,8 @@ func newTimedRequest(parent context.Context, method string, target string, timeo
 	return req, cancel, nil
 }
 
+var selfUpdateDisabled = true
+
 func getReleaseAPIURLs() []string {
 	const oriUrl = "https://api.github.com/repos/LiteLDev/LeviLauncher/releases"
 	return []string{
@@ -180,6 +182,11 @@ func getReleaseAPIURLs() []string {
 }
 
 func fetchReleases(ctx context.Context) ([]githubRelease, error) {
+	// All the Addons: the releases below are upstream LeviLauncher builds, which
+	// would overwrite this modified launcher, so none are offered.
+	if selfUpdateDisabled {
+		return []githubRelease{}, nil
+	}
 	apis := getReleaseAPIURLs()
 	useReverse := utils.IsMirrorEnabled()
 	var lastErr error
