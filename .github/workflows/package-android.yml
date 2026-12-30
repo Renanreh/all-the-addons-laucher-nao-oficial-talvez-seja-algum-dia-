@@ -2,9 +2,14 @@ name: Package All the Addons Android
 
 on:
   workflow_dispatch:
+    inputs:
+      publicar:
+        description: "Publicar um link direto para o APK (versão de teste, pública)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -79,3 +84,14 @@ jobs:
           name: AllTheAddons-Android
           path: dist
           if-no-files-found: error
+
+      - name: Publish the direct link
+        if: inputs.publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "android-teste-${{ github.run_number }}" \
+            dist/AllTheAddons-teste.apk dist/LICENSE dist/MODIFICATIONS.txt \
+            --target "${{ github.sha }}" --prerelease \
+            --title "All the Addons Android - versão de teste ${{ github.run_number }}" \
+            --notes "Versão de teste, ainda não testada em todos os celulares. Baseada no LeviLaunchroid (Apache-2.0), modificada pela Glauss Studios."
