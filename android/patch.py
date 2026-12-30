@@ -8,6 +8,8 @@ here = pathlib.Path(__file__).resolve().parent
 main = root / "app/src/main"
 java = main / "java/org/levimc/launcher"
 NAME = "All the Addons"
+# Own Android identity, so it installs next to the original Levi Launcher.
+APP_ID = "com.glaussstudios.alltheaddons"
 
 def sub(path, pattern, repl, count=1):
     text = path.read_text(encoding="utf-8")
@@ -34,12 +36,14 @@ public final class DiscordPresence {
 gradle = root / "app/build.gradle"
 sub(gradle, r"[ \t]*implementation files\('libs/discord_partner_sdk\.aar'\)\n", "")
 
+sub(gradle, r'applicationId "org\.levimc\.launcher"', f'applicationId "{APP_ID}"')
+
 # 2. Firebase: placeholder project, nothing collected or uploaded.
 (root / "app/google-services.json").write_text(json.dumps({
     "project_info": {"project_number": "000000000000", "project_id": "placeholder",
                      "storage_bucket": "placeholder.appspot.com"},
     "client": [{"client_info": {"mobilesdk_app_id": "1:000000000000:android:0000000000000000",
-                                "android_client_info": {"package_name": "org.levimc.launcher"}},
+                                "android_client_info": {"package_name": APP_ID}},
                 "oauth_client": [], "api_key": [{"current_key": "AIzaSyPlaceholderKey000000000000000000"}],
                 "services": {"appinvite_service": {"other_platform_oauth_client": []}}}],
     "configuration_version": "1"}), encoding="utf-8")

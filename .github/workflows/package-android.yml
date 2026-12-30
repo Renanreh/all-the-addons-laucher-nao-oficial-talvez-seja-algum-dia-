@@ -68,6 +68,8 @@ jobs:
           for lib in libgxcore.so libdiscord_partner_sdk.so libc++_shared.so libpreloader.so; do
             grep -q "lib/arm64-v8a/$lib" /tmp/apk.txt || { echo "::error::$lib is missing from the APK"; exit 1; }
           done
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging upstream/app/build/outputs/apk/debug/*.apk | grep "^package:" | tee /tmp/id.txt
+          grep -q "name='com.glaussstudios.alltheaddons'" /tmp/id.txt || { echo "::error::wrong application id"; exit 1; }
           mkdir dist
           cp upstream/app/build/outputs/apk/debug/*.apk dist/AllTheAddons-teste.apk
           cp upstream/LICENSE android/MODIFICATIONS.txt dist/
